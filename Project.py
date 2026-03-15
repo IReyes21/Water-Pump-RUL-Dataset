@@ -115,13 +115,13 @@ def split_clusters(dataset, ids, k):
     farthest = ids[0]
     max_dist = -1
 
-    for i in ids:
+    for idx in ids:
 
-        d = distance(dataset[anchor], dataset[i])
+        dist_val = distance(dataset[anchor], dataset[idx])
 
-        if d > max_dist:
-            max_dist = d
-            farthest = i
+        if dist_val > max_dist:
+            max_dist = dist_val
+            farthest = idx
 
     clusterA = []
     clusterB = []
@@ -152,9 +152,9 @@ def kadane_algorithm(arr):
     best_left = 0
     best_right = 0
 
-    for i,val in enumerate(arr):
+    for i in range(len(arr)):
 
-        running_sum += val
+        running_sum += arr[i]
 
         if running_sum > best_sum:
             best_sum = running_sum
@@ -204,7 +204,11 @@ def main():
 
     run_small_tests()
 
-    sensor_columns = [c for c in df.columns if "sensor_" in c]
+    sensor_columns = []
+
+    for col in df.columns:
+        if col.startswith("sensor_"):
+            sensor_columns.append(col)
 
     # -------------------------------------------------
     # TASK 1 : SEGMENTATION
